@@ -149,14 +149,15 @@ def playlist_create(pl_videos, pl_datestring, pl_hashtag):
         api_service_name, api_version, credentials=credentials)
     
     # playlist_name = " ".join(search_input) + " Playlist"
-    playlist_name = "KpopMonday Playlist for " + pl_datestring + ":" + pl_hashtag
+    playlist_name = "KpopMonday Playlist for " + pl_datestring + ": #" + pl_hashtag
+    playlist_desc = "A playlist created with the YouTube API for KpopMonday #kpopmonday #" + pl_hashtag + " #kpop"
 
     create_playlist_response = youtube.playlists().insert(
         part="snippet,status",
         body={
             "snippet": {
                 "title": playlist_name,
-                "description": "A playlist created with the YouTube API for KpopMonday",
+                "description": playlist_desc,
                 "tags": ["kpop", "kpopmonday"],
                 "defaultLanguage": "en"
             },
